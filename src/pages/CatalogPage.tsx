@@ -1,24 +1,28 @@
+import { useQuery } from "@tanstack/react-query"
 import { getAllFilms } from "../api/films"
 import AsyncState from "../components/AsyncState"
 import CardsList from "../components/CardsList"
-import { useFetch } from "../hooks/useFetch"
 
 function CatalogPage() {
   const {
     data: films,
-    loading,
+    isPending,
+    isError,
     error,
-    onRetry
-  } = useFetch(getAllFilms)
+    refetch
+  } = useQuery({
+    queryKey: ['films', 'all'],
+    queryFn: getAllFilms,
+  })
 
   return (
     <>
       <h1>Каталог</h1>
       <AsyncState 
-        loading={loading} 
-        error={error} 
+        loading={isPending} 
+        error={isError ? error : null} 
         empty={!films || films.items.length === 0}
-        onRetry={onRetry}
+        onRetry={refetch}
       >
         <CardsList films={films?.items ?? []} variant="grid"/>
       </AsyncState>

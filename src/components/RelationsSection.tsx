@@ -1,9 +1,9 @@
 import { useParams } from "react-router"
 import { getFilmRelations } from "../api/films"
-import { useFetch } from "../hooks/useFetch"
 import Section from "./Section"
 import AsyncState from "./AsyncState"
 import CardsList from "./CardsList"
+import { useQuery } from "@tanstack/react-query"
 
 const ALLOWED_RELATIONS_TYPES = new Set([
   'SEQUEL',
@@ -17,20 +17,22 @@ export default function RelationsSection() {
   const { id } = useParams()
 
   const {
-    data: relations,
-    loading,
+    data: relationsFilms,
+    isPending,
+    isError,
     error,
-    onRetry
-  } = useFetch(() => {
-    if (!id) throw new Error("Нет id фильма")
-    return getFilmRelations(id)
-  }, [id])
+    refetch
+  } = useQuery({
+    queryKey: ['films', 'relations'],
+    queryFn: () => getFilmRelations(id!),
+    enabled: !!id,
+  })
 
-  const filteredRelations = relations?.items.filter(item => ALLOWED_RELATIONS_TYPES.has(item.relationType)) ?? []
+  const filteredRelations = relationsFilms?.items.filter(item => ALLOWED_RELATIONS_TYPES.has(item.relationType)) ?? []
 
   return (
       <Section title="Связанное">
-        <AsyncState error={error} loading={loading} empty={filteredRelations.length === 0} onRetry={onRetry}>
+        <AsyncState error={isError ? error : null} loading={isPending} empty={filteredRelations.length === 0} onRetry={refetch}>
           <CardsList films={filteredRelations} variant="row" />
         </AsyncState>
       </Section>

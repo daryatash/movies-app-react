@@ -1,5 +1,5 @@
+import { useQuery } from "@tanstack/react-query"
 import { getAllFilms } from "../api/films"
-import { useFetch } from "../hooks/useFetch"
 import AsyncState from "./AsyncState"
 import CardsList from "./CardsList"
 import Section from "./Section"
@@ -7,14 +7,18 @@ import Section from "./Section"
 export default function FilmsSection() {
   const {
     data: films,
-    loading,
+    isPending,
+    isError,
     error,
-    onRetry
-    } = useFetch(getAllFilms)
+    refetch
+  } = useQuery({
+    queryKey: ['films', 'all'],
+    queryFn: getAllFilms,
+  })
   
   return (
     <Section title="Все фильмы" linkTo="/catalog" linkText="Смотреть все">
-      <AsyncState error={error} loading={loading} empty={!films || films.items.length === 0} onRetry={onRetry}>
+      <AsyncState error={isError ? error : null} loading={isPending} empty={!films || films.items.length === 0} onRetry={refetch}>
         <CardsList films={films?.items ?? []} variant="row" />
       </AsyncState>
     </Section>

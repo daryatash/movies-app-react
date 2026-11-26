@@ -1,26 +1,38 @@
 import { Link, useLocation, useParams } from "react-router"
-import { useFetch } from "../hooks/useFetch"
 import { getFilmById } from "../api/films"
 import { formatAgeLimit, formatType, getPosterUrl } from "../utils"
 import './FilmPage.css'
 import { useFavourites } from "../context/FavouritesContext"
 import RelationsSection from "../components/RelationsSection"
 import SimilarsSection from "../components/SimilarsSection"
+import { useQuery } from "@tanstack/react-query"
 
 function FilmPage() {
   const { id } = useParams()
 
+  // const {
+  //   data : film,
+  //   loading,
+  //   error,
+  //   onRetry
+  // } = useFetch(() => {
+  //     if (!id) throw new Error("Нет id фильма")
+  //     return getFilmById(id)
+  //   }, 
+  //   [id]
+  // )
+
   const {
-    data : film,
-    loading,
+    data: film,
+    isPending,
+    isError,
     error,
-    onRetry
-  } = useFetch(() => {
-      if (!id) throw new Error("Нет id фильма")
-      return getFilmById(id)
-    }, 
-    [id]
-  )
+    refetch
+  } = useQuery({
+    queryKey: ['film', id],
+    queryFn: () => getFilmById(id!),
+    enabled: !!id,
+  })
 
   const location = useLocation()
   const from = location.state?.from || "/"
@@ -30,8 +42,8 @@ function FilmPage() {
     isFavourite
   } = useFavourites()
 
-  if (loading) return <div>Загрузка…</div>
-  if (error) return <div>Ошибка: {error.message} <button onClick={onRetry}>Повторить</button></div>
+  if (isPending) return <div>Загрузка…</div>
+  if (isError) return <div>Ошибка: {error.message} <button onClick={() => refetch}>Повторить</button></div>
   if (!film) return <div>Фильм не найден</div>
 
   return (
