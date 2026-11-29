@@ -3,7 +3,7 @@ import { FILM_TYPES } from "./constants/film"
 
 export function getPosterUrl(url: string): string {
   if (url.includes('no-poster') || url === '') {
-    return '/images/no-poster.jpg'
+    return `${import.meta.env.BASE_URL}images/no-poster.jpg`
   }
   return url
 }

@@ -7,10 +7,12 @@ import { useQuery } from "@tanstack/react-query"
 
 const ALLOWED_RELATIONS_TYPES = new Set([
   'SEQUEL',
-  'SPOOFED',
   'PREQUEL',
   'EDITED_INTO',
-  'SPIN_OFF'
+  'SPIN_OFF',
+  'REMAKE',
+  'VERSION',
+  'SPOOFED'
 ])
 
 export default function RelationsSection() {
@@ -23,7 +25,7 @@ export default function RelationsSection() {
     error,
     refetch
   } = useQuery({
-    queryKey: ['films', 'relations'],
+    queryKey: ['films', 'relations', id],
     queryFn: () => getFilmRelations(id!),
     enabled: !!id,
   })

@@ -15,15 +15,22 @@ export default function SimilarsSection() {
     error,
     refetch
   } = useQuery({
-    queryKey: ['films', 'similars'],
+    queryKey: ['films', 'similars', id],
     queryFn: () => getFilmSimilars(id!),
     enabled: !!id,
   })
+
+  const normalizedFilms = similarsFilms?.items.map(item => {
+    return {
+      ...item,
+      kinopoiskId: item.kinopoiskId ?? item.filmId
+    }
+  }) ?? []
   
   return (
       <Section title="Похожее">
         <AsyncState error={isError ? error : null} loading={isPending} empty={!similarsFilms || similarsFilms.items.length === 0} onRetry={refetch}>
-          <CardsList films={similarsFilms?.items ?? []} variant="row" />
+          <CardsList films={normalizedFilms} variant="row" />
         </AsyncState>
       </Section>
   )

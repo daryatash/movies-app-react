@@ -1,4 +1,4 @@
-import type { Film, FilmRelationsList, FilmsList } from "../types"
+import type { CatalogFilters, Film, FilmRelationsList, FilmsList, FiltersId } from "../types"
 
 const BASE_URL = 'https://movies-proxy-daryatash.netlify.app/.netlify/functions/kinopoisk'
 
@@ -14,8 +14,15 @@ async function fetchJson<T>(url: string): Promise<T> {
   return json as Promise<T>
 }
 
-export async function getAllFilms(): Promise<FilmsList> {
-  return fetchJson<FilmsList>(`${BASE_URL}/api/v2.2/films?page=1`)
+export async function getFilms(filters: CatalogFilters = {}): Promise<FilmsList> {
+  const params = new URLSearchParams()
+
+  for (const [key, value] of Object.entries(filters)) {
+    if (value !== undefined) params.set(key, String(value))
+  }
+
+  const query = params.toString()
+  return fetchJson<FilmsList>(`${BASE_URL}/api/v2.2/films${query ? `?${query}` : ''}`)
 }
 
 export async function getCollectionFilms(type: string): Promise<FilmsList> {
@@ -32,4 +39,8 @@ export async function getFilmRelations(id: string): Promise<FilmRelationsList> {
 
 export async function getFilmSimilars(id: string): Promise<FilmRelationsList> {
   return fetchJson<FilmRelationsList>(`${BASE_URL}/api/v2.2/films/${id}/similars`)
+}
+
+export async function getFilters(): Promise<FiltersId> {
+  return fetchJson<FiltersId>(`${BASE_URL}/api/v2.2/films/filters`)
 }

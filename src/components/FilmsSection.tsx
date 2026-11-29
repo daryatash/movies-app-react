@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query"
-import { getAllFilms } from "../api/films"
+import { getFilms } from "../api/films"
 import AsyncState from "./AsyncState"
 import CardsList from "./CardsList"
 import Section from "./Section"
@@ -13,7 +13,7 @@ export default function FilmsSection() {
     refetch
   } = useQuery({
     queryKey: ['films', 'all'],
-    queryFn: getAllFilms,
+    queryFn: () => getFilms(),
   })
   
   return (

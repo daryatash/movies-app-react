@@ -67,10 +67,40 @@ export type FilmRelationsList = {
 
 export type FilmRelations = {
   kinopoiskId: number,
+  filmId?: number,
   nameRu: string | null,
   nameEn: string | null,
   nameOriginal: string | null,
   posterUrl: string,
   posterUrlPreview: string,
-  relationType: 'SIMILAR' | 'SEQUEL' | 'SPOOFED' | 'REFERENCES_IN' | 'REFERENCES' | 'PREQUEL' | 'EDITED_INTO' | 'SPIN_OFF'
+  relationType: 'SIMILAR' | 'SEQUEL' | 'SPOOFED' | 'REFERENCES_IN' | 'REFERENCES' | 'PREQUEL' | 'EDITED_INTO' | 'SPIN_OFF' | 'REMAKE' | 'SPOOFS' | 'VERSION'
+}
+
+export type FiltersId = {
+  genres: GenreFilter[],
+  countries: CountryFilter[],
+}
+
+type GenreFilter = {
+  id: number,
+  genre: string,
+}
+
+type CountryFilter = {
+  id: number,
+  country: string,
+}
+
+export type CatalogFilters = {
+  countries?: number,
+  genres?: number,
+  order?: 'RATING' | 'NUM_VOTE' | 'YEAR',
+  type?: 'FILM' | 'TV_SHOW' | 'TV_SERIES' | 'MINI_SERIES' | 'ALL',
+  ratingFrom?: number,
+  ratingTo?: number,
+  yearFrom?: number,
+  yearTo?: number,
+  imdbId?: string,
+  keyword?: string,
+  page?: number,
 }
