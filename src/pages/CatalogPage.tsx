@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import { getFilms } from "../api/films"
 import AsyncState from "../components/AsyncState"
 import CardsList from "../components/CardsList"
@@ -6,6 +6,7 @@ import { useSearchParams } from "react-router"
 import type { CatalogFilters } from "../types"
 import Filters from "../components/Filters"
 import styles from './CatalogPage.module.css' 
+import Pagination from "../components/Pagination"
 
 function CatalogPage() {
   const [searchParams, setSearchParams] = useSearchParams()
@@ -40,28 +41,41 @@ function CatalogPage() {
     isPending,
     isError,
     error,
-    refetch
+    refetch,
+    isPlaceholderData
   } = useQuery({
     queryKey: ['films', 'catalog', filters],
     queryFn: () => getFilms(filters),
+    placeholderData: keepPreviousData,
   })
 
   function updateFilter(key: string, value: string | number | undefined) {
-    const nextSearchParams = new URLSearchParams(searchParams)
-    if (value === undefined || value === null) {
-      nextSearchParams.delete(key)
-    } else {
-      nextSearchParams.set(key, String(value))
-    }
-    if (key !== 'page') nextSearchParams.delete('page')
-    setSearchParams(nextSearchParams)
+    setSearchParams(prev => {
+      const nextSearchParams = new URLSearchParams(prev)
+      if (value === undefined || value === null) {
+        nextSearchParams.delete(key)
+      } else {
+        nextSearchParams.set(key, String(value))
+      }
+      if (key !== 'page') nextSearchParams.delete('page')
+      return nextSearchParams
+    }, { replace: false })
   }
 
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>Каталог</h1>
       <Filters filters={filters} onChange={updateFilter} />
-      {hasActiveFilters && <button className={styles.resetButton} onClick={() => setSearchParams(new URLSearchParams())}>Сбросить фильтры</button>}
+      <div className={styles.toolbar}>
+        {hasActiveFilters && (
+          <button
+            className={styles.resetButton}
+            onClick={() => setSearchParams(new URLSearchParams())}
+          >
+            Сбросить фильтры
+          </button>
+        )}
+      </div>
       <AsyncState 
         loading={isPending} 
         error={isError ? error : null} 
@@ -70,6 +84,12 @@ function CatalogPage() {
       >
         <CardsList films={films?.items ?? []} variant="grid"/>
       </AsyncState>
+      <Pagination 
+        currentPage={filters.page ?? 1} 
+        totalPages={films?.totalPages ?? 0}
+        onPageChange={(page) => updateFilter('page', page)}
+        disabled={isPlaceholderData}
+      />
     </div>
   )
 }

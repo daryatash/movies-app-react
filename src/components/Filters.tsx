@@ -15,8 +15,10 @@ export default function Filters({filters, onChange}: FiltersProps) {
   const debouncedKeyword = useDebounce(keyword, 500)
 
   useEffect(() => {
-    onChange('keyword', debouncedKeyword || undefined)
-  }, [debouncedKeyword])
+    if (debouncedKeyword !== (filters.keyword ?? '')) {
+      onChange('keyword', debouncedKeyword || undefined)
+    }
+  }, [debouncedKeyword, filters.keyword])
 
   const [ratingFrom, setRatingFrom] = useState(filters.ratingFrom != null ? String(filters.ratingFrom) : '') 
   const [ratingTo, setRatingTo] = useState(filters.ratingTo != null ? String(filters.ratingTo) : '')

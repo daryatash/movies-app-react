@@ -16,7 +16,7 @@ export default function PopularSection() {
     refetch
   } = useQuery({
     queryKey: ['films', 'collection', COLLECTION_TYPE],
-    queryFn: () => getCollectionFilms(COLLECTION_TYPE)
+    queryFn: () => getCollectionFilms(COLLECTION_TYPE, 1)
   })
   
   return (

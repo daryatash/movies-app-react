@@ -25,8 +25,8 @@ export async function getFilms(filters: CatalogFilters = {}): Promise<FilmsList>
   return fetchJson<FilmsList>(`${BASE_URL}/api/v2.2/films${query ? `?${query}` : ''}`)
 }
 
-export async function getCollectionFilms(type: string): Promise<FilmsList> {
-  return fetchJson<FilmsList>(`${BASE_URL}/api/v2.2/films/collections?type=${type}&page=1`)
+export async function getCollectionFilms(type: string, page: number): Promise<FilmsList> {
+  return fetchJson<FilmsList>(`${BASE_URL}/api/v2.2/films/collections?type=${type}&page=${page}`)
 }
 
 export async function getFilmById(id: string): Promise<Film> {
