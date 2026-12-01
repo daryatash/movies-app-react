@@ -1,0 +1,104 @@
+.header {
+  padding-block: 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  color: var(--text-h);
+}
+
+.logoTitle {
+  font-family: 'PT Sans Narrow', var(--heading);
+  font-size: 52px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  line-height: 1;
+}
+
+.logoIcon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.navLink {
+  position: relative;
+  padding: 16px 12px;
+  text-decoration: none;
+  color: var(--text-h);
+  font-family: 'Noto Sans', var(--sans);
+  font-size: 18px;
+  transition: color 0.15s;
+}
+
+.navLink:hover {
+  color: var(--accent);
+}
+
+.navLinkActive {
+  color: var(--accent);
+}
+
+.counter {
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 20px;
+  padding: 0 6px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  text-align: center;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding-block: 12px;
+  }
+
+  .logoTitle {
+    font-size: 42px;
+  }
+
+  .logoIcon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav {
+    gap: 2px;
+  }
+
+  .navLink {
+    padding: 14px 10px;
+    font-size: 16px;
+  }
+
+  .counter {
+    top: 0;
+    font-size: 11px;
+    line-height: 18px;
+    min-width: 18px;
+  }
+}

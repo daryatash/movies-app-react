@@ -1,3 +1,5 @@
+import styles from './ErrorState.module.css'
+
 type ErrorStateProps = {
   message: string,
   onRetry: () => void
@@ -5,10 +7,12 @@ type ErrorStateProps = {
 
 export default function ErrorState({ message, onRetry }: ErrorStateProps) {
   return (
-    <div className="error">
-      <p className="error__title">Ошибка загрузки</p>
-      <p className="error__details">{message}</p>
-      <button onClick={() => onRetry()}>Повторить</button>
+    <div className={styles.error}>
+      <p className={styles.title}>Ошибка загрузки</p>
+      <p className={styles.details}>{message}</p>
+      <button className={styles.button} onClick={() => onRetry()}>
+        Повторить
+      </button>
     </div>
   )
 }

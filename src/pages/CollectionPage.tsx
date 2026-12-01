@@ -5,6 +5,7 @@ import AsyncState from "../components/AsyncState"
 import CardsList from "../components/CardsList"
 import { keepPreviousData, useQuery } from "@tanstack/react-query"
 import Pagination from "../components/Pagination"
+import styles from './CollectionPage.module.css'
 
 export default function CollectionPage() {
   const { type } = useParams()
@@ -36,23 +37,26 @@ export default function CollectionPage() {
   }
 
   return (
-    <>
-      <h1>{getCollectionTitle(type)}</h1>
-      <AsyncState 
-        loading={isPending} 
-        error={isError ? error : null} 
+    <div className={styles.page}>
+      <h1 className={styles.title}>{getCollectionTitle(type)}</h1>
+
+      <AsyncState
+        loading={isPending}
+        error={isError ? error : null}
         empty={!collectionFilms || collectionFilms.items.length === 0}
         onRetry={refetch}
       >
         <CardsList films={collectionFilms?.items ?? []} variant="grid"/>
       </AsyncState>
 
-      <Pagination 
-        currentPage={currentPage}
-        totalPages={collectionFilms?.totalPages ?? 0}
-        onPageChange={changePage}
-        disabled={isPlaceholderData}
-      />
-    </>
+      <div className={styles.paginationWrapper}>
+        <Pagination
+          currentPage={currentPage}
+          totalPages={collectionFilms?.totalPages ?? 0}
+          onPageChange={changePage}
+          disabled={isPlaceholderData}
+        />
+      </div>
+    </div>
   )
 }

@@ -1,6 +1,6 @@
-import { Link } from "react-router";
-import './Section.css'
-import type { ReactNode } from "react";
+import { Link } from "react-router"
+import styles from './Section.module.css'
+import type { ReactNode } from "react"
 
 type SectionProps = {
   title: string,
@@ -9,19 +9,18 @@ type SectionProps = {
   children: ReactNode
 }
 
-export default function Section({title, linkTo, linkText, children}: SectionProps) {
-
+export default function Section({ title, linkTo, linkText, children }: SectionProps) {
   return (
-    <section className="section">
-      <div className="section__header">
-        <h2 className="section__title">{title}</h2>
+    <section className={styles.section}>
+      <div className={styles.header}>
+        <h2 className={styles.title}>{title}</h2>
         {linkTo && (
-          <Link to={linkTo} className="section__link">
+          <Link to={linkTo} className={styles.link}>
             {linkText ?? "Смотреть все"}
           </Link>
         )}
       </div>
-      <div className="section__content">
+      <div className={styles.content}>
         {children}
       </div>
     </section>

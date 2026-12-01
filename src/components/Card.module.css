@@ -1,0 +1,94 @@
+.card {
+  flex: 0 0 auto;
+  width: 300px;
+  text-align: center;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 12px;
+  transition: transform 0.15s ease;
+}
+
+.link:hover {
+  transform: translateY(-3px);
+}
+
+.link:hover .image {
+  box-shadow: 0 10px 24px -6px var(--accent-border);
+}
+
+.image {
+  object-fit: cover;
+  width: 222px;
+  height: 333px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  transition: box-shadow 0.2s ease;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: 240px;
+}
+
+.name {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-h);
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.year {
+  font-size: 14px;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+@media (max-width: 1024px) {
+  .card {
+    width: 220px;
+  }
+
+  .image {
+    width: 180px;
+    height: 270px;
+  }
+
+  .name {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    width: 160px;
+  }
+
+  .image {
+    width: 140px;
+    height: 210px;
+  }
+
+  .name {
+    font-size: 14px;
+  }
+
+  .year {
+    font-size: 13px;
+  }
+}

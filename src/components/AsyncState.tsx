@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import ErrorState from "./ErrorState"
+import styles from './AsyncState.module.css'
 
 type AsyncStateProps = {
   error: Error | null,
@@ -11,9 +12,11 @@ type AsyncStateProps = {
 
 export default function AsyncState({ error, loading, empty, onRetry, children }: AsyncStateProps) {
   if (loading) {
-    return <div className="async-state">
-      <span>Загрузка...</span>
-    </div>
+    return (
+      <div className={styles.asyncState}>
+        <span>Загрузка...</span>
+      </div>
+    )
   }
 
   if (error) {
@@ -21,9 +24,11 @@ export default function AsyncState({ error, loading, empty, onRetry, children }:
   }
 
   if (empty) {
-    return <div className="async-state">
-      <span>Ничего не найдено</span>
-    </div>
+    return (
+      <div className={styles.asyncState}>
+        <span>Ничего не найдено</span>
+      </div>
+    )
   }
 
   return children

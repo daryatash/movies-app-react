@@ -27,9 +27,34 @@ function FilmPage() {
 
   const { toggle, isFavourite } = useFavourites()
 
-  if (isPending) return <div>Загрузка…</div>
-  if (isError) return <div>Ошибка: {error.message} <button onClick={() => refetch()}>Повторить</button></div>
-  if (!film) return <div>Фильм не найден</div>
+  if (isPending) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.state}>Загрузка…</div>
+      </div>
+    )
+  }
+
+  if (isError) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.state}>
+          Ошибка: {error.message}{' '}
+          <button className={styles.favouriteButton} onClick={() => refetch()}>
+            Повторить
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  if (!film) {
+    return (
+      <div className={styles.page}>
+        <div className={styles.state}>Фильм не найден</div>
+      </div>
+    )
+  }
 
   const favourite = isFavourite(film.kinopoiskId)
 

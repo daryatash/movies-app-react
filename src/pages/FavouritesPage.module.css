@@ -1,0 +1,45 @@
+.page {
+  padding: 32px 0 48px;
+}
+
+.title {
+  margin: 0 0 24px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 200px;
+  padding: 40px 24px;
+  text-align: center;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.emptyText {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 24px 0 32px;
+  }
+
+  .title {
+    margin-bottom: 16px;
+  }
+}

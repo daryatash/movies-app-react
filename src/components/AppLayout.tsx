@@ -1,13 +1,13 @@
 import { Outlet } from "react-router"
 import Header from "./Header"
 import Footer from "./Footer"
-import './AppLayout.css'
+import styles from './AppLayout.module.css'
 
 function AppLayout() {
   return (
-    <div className="app-layout">
+    <div className={styles['app-layout']}>
       <Header />
-      <main className="app-layout__main">
+      <main className={styles['app-layout__main']}>
         <div className="container">
           <Outlet />
         </div>

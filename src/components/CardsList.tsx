@@ -1,6 +1,6 @@
 import type { CardFilm } from "../types"
 import Card from "./Card"
-import './CardsList.css'
+import styles from './CardsList.module.css'
 
 type CardsListProps = {
   films: CardFilm[],
@@ -9,12 +9,10 @@ type CardsListProps = {
 
 export default function CardsList({films, variant}: CardsListProps) {
   return (
-    <ul className={`cards-list cards-list--${variant}`}>
-      {films.map((film) => {
-        return (
-          <Card key={film.kinopoiskId} film={film}/>
-        )
-      })}
+    <ul className={`${styles.list} ${styles[variant]}`}>
+      {films.map((film) => (
+        <Card key={film.kinopoiskId} film={film}/>
+      ))}
     </ul>
   )
 }
