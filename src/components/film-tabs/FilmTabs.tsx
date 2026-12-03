@@ -1,0 +1,38 @@
+import * as Tabs from '@radix-ui/react-tabs'
+import VideosTab from './VideosTab'
+import styles from './FilmTabs.module.css'
+import StaffTab from './StaffTab'
+import { useState } from 'react'
+
+type FilmTabsProps = {
+  filmId: number,
+  filmType: string
+}
+
+export default function FilmTabs({ filmId, filmType }: FilmTabsProps) {
+  const [activeTab, setActiveTab] = useState('videos')
+
+  const isSeries = filmType === 'TV_SERIES' || filmType === 'TV_SHOW'
+
+  return (
+    <Tabs.Root value={activeTab} onValueChange={setActiveTab} className={styles.tabs}>
+      <Tabs.List className={styles.list}>
+        <Tabs.Trigger value="videos" className={styles.trigger}>Трейлеры</Tabs.Trigger>
+        <Tabs.Trigger value="staff" className={styles.trigger}>Съёмочная группа</Tabs.Trigger>
+        {isSeries && (
+          <Tabs.Trigger value="seasons" className={styles.trigger}>Сезоны</Tabs.Trigger>
+        )}
+      </Tabs.List>
+
+      <Tabs.Content value="videos" className={styles.content}>
+        <VideosTab filmId={filmId} enabled={activeTab === 'videos'} />
+      </Tabs.Content>
+      <Tabs.Content value="staff" className={styles.content}>
+        <StaffTab filmId={filmId} enabled={activeTab === 'staff'} />
+      </Tabs.Content>
+      {isSeries && (
+        <Tabs.Content value="seasons" className={styles.content}>...</Tabs.Content>
+      )}
+    </Tabs.Root>
+  )
+}

@@ -6,6 +6,7 @@ import { useFavourites } from "../context/FavouritesContext"
 import RelationsSection from "../components/RelationsSection"
 import SimilarsSection from "../components/SimilarsSection"
 import { useQuery } from "@tanstack/react-query"
+import FilmTabs from "../components/film-tabs/FilmTabs"
 
 function FilmPage() {
   const { id } = useParams()
@@ -137,7 +138,8 @@ function FilmPage() {
           {film.ratingMpaa && <span>Рейтинг MPAA: {film.ratingMpaa.toUpperCase()}</span>}
         </section>
       </div>
-
+      
+      <FilmTabs filmId={film.kinopoiskId} filmType={film.type} />
       <RelationsSection />
       <SimilarsSection />
     </>

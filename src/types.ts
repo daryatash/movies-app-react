@@ -104,3 +104,24 @@ export type CatalogFilters = {
   keyword?: string,
   page?: number,
 }
+
+export type Videos = {
+  total: number,
+  items: VideosItems[]
+}
+
+type VideosItems = {
+  url: string,
+  name: string,
+  site: 'YOUTUBE' | 'YANDEX_DISK' | 'KINOPOISK_WIDGET' | 'UNKNOWN'
+}
+
+export type Staff = {
+  staffId: number,
+  nameRu: string | null,
+  nameEn: string | null,
+  description: string | null,
+  posterUrl: string | null,
+  professionText: string,
+  professionKey: 'WRITER' | 'OPERATOR' | 'EDITOR' | 'COMPOSER' | 'PRODUCER_USSR' | 'HIMSELF' | 'HERSELF' | 'HRONO_TITR_MALE' | 'HRONO_TITR_FEMALE' | 'VOICE_MALE' | 'VOICE_FEMALE' | 'TRANSLATOR' | 'DIRECTOR' | 'DESIGN' | 'PRODUCER' | 'ACTOR' | 'VOICE_DIRECTOR' | 'UNKNOWN',
+}
