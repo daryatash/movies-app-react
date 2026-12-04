@@ -5,6 +5,7 @@ import StaffTab from './StaffTab'
 import { useState } from 'react'
 import ImagesTab from './ImagesTab'
 import SeasonsTab from './SeasonsTab'
+import ExternalSourcesTab from './ExternalSourcesTab'
 
 type FilmTabsProps = {
   filmId: number,
@@ -25,6 +26,7 @@ export default function FilmTabs({ filmId, filmType }: FilmTabsProps) {
           <Tabs.Trigger value="seasons" className={styles.trigger}>Сезоны</Tabs.Trigger>
         )}
         <Tabs.Trigger value="images" className={styles.trigger}>Изображения</Tabs.Trigger>
+        <Tabs.Trigger value="external-sources" className={styles.trigger}>Где посмотреть</Tabs.Trigger>
       </Tabs.List>
 
       <Tabs.Content value="videos" className={styles.content}>
@@ -40,6 +42,9 @@ export default function FilmTabs({ filmId, filmType }: FilmTabsProps) {
       )}
       <Tabs.Content value="images" className={styles.content}>
         <ImagesTab filmId={filmId} enabled={activeTab === 'images'} />
+      </Tabs.Content>
+      <Tabs.Content value="external-sources" className={styles.content}>
+        <ExternalSourcesTab filmId={filmId} enabled={activeTab === 'external-sources'} />
       </Tabs.Content>
     </Tabs.Root>
   )

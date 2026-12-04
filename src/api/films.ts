@@ -1,4 +1,4 @@
-import type { CatalogFilters, Film, FilmRelationsList, FilmsList, FiltersId, Images, Seasons, Staff, Videos } from "../types"
+import type { CatalogFilters, ExternalSources, Film, FilmRelationsList, FilmsList, FiltersId, Images, Seasons, Staff, Videos } from "../types"
 
 const BASE_URL = 'https://movies-proxy-daryatash.netlify.app/.netlify/functions/kinopoisk'
 
@@ -59,4 +59,8 @@ export async function getImages(id: string, type: string, page: string): Promise
 
 export async function getSeasons(id: string): Promise<Seasons> {
   return fetchJson<Seasons>(`${BASE_URL}/api/v2.2/films/${id}/seasons`)
+}
+
+export async function getExternalSources(id: string): Promise<ExternalSources> {
+  return fetchJson<ExternalSources>(`${BASE_URL}/api/v2.2/films/${id}/external_sources`)
 }

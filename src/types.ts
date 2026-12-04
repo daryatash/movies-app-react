@@ -155,3 +155,14 @@ type EpisodesItem = {
   synopsis: string | null,
   releaseDate: string | null,
 }
+
+export type ExternalSources = {
+  total: number,
+  items: ExternalSourcesItem[]
+}
+
+type ExternalSourcesItem = {
+  url: string,
+  platform: string,
+  logoUrl: string,
+}

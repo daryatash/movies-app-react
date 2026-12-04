@@ -12,7 +12,6 @@ const ALLOWED_RELATIONS_TYPES = new Set([
   'SPIN_OFF',
   'REMAKE',
   'VERSION',
-  'SPOOFED'
 ])
 
 export default function RelationsSection() {
