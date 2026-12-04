@@ -125,3 +125,33 @@ export type Staff = {
   professionText: string,
   professionKey: 'WRITER' | 'OPERATOR' | 'EDITOR' | 'COMPOSER' | 'PRODUCER_USSR' | 'HIMSELF' | 'HERSELF' | 'HRONO_TITR_MALE' | 'HRONO_TITR_FEMALE' | 'VOICE_MALE' | 'VOICE_FEMALE' | 'TRANSLATOR' | 'DIRECTOR' | 'DESIGN' | 'PRODUCER' | 'ACTOR' | 'VOICE_DIRECTOR' | 'UNKNOWN',
 }
+
+export type Images = {
+  total: number,
+  totalPages: number,
+  items: ImagesItem[],
+}
+
+type ImagesItem = {
+  imageUrl: string,
+  previewUrl: string,
+}
+
+export type Seasons = {
+  total: number,
+  items: SeasonsItem[]
+}
+
+type SeasonsItem = {
+  number: number,
+  episodes: EpisodesItem[]
+}
+
+type EpisodesItem = {
+  seasonNumber: number,
+  episodeNumber: number,
+  nameRu: string | null,
+  nameEn: string | null,
+  synopsis: string | null,
+  releaseDate: string | null,
+}

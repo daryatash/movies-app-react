@@ -1,0 +1,159 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.header {
+  margin: 0;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 16px 20px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--text-h);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.trigger:hover {
+  background: var(--bg);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.meta {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+.chevron {
+  margin-left: auto;
+  font-size: 28px;
+  color: var(--text);
+  transition: transform 0.2s ease;
+}
+
+.trigger[data-state='open'] .chevron {
+  transform: rotate(180deg);
+}
+
+.content {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+}
+
+.content[data-state='open'] {
+  animation: slideDown 0.2s ease;
+}
+
+.content[data-state='closed'] {
+  animation: slideUp 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.episodes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.episode {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.episode:last-child {
+  border-bottom: none;
+}
+
+.episodeHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+}
+
+.episodeNumber {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.episodeName {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+.episodeDate {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--text);
+  opacity: 0.7;
+}
+
+.episodeSynopsis {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+@media (max-width: 768px) {
+  .trigger {
+    padding: 14px 16px;
+    font-size: 15px;
+  }
+
+  .episode {
+    padding: 12px 16px;
+  }
+
+  .episodeDate {
+    margin-left: 0;
+    width: 100%;
+  }
+}
