@@ -1,16 +1,18 @@
 import { Route, Routes } from "react-router"
 import AppLayout from "../components/AppLayout"
 import HomePage from "../pages/HomePage"
-import CatalogPage from "../pages/CatalogPage"
-import CollectionPage from "../pages/CollectionPage"
-import FavouritesPage from "../pages/FavoritesPage"
-import FilmPage from "../pages/FilmPage"
-import PersonPage from "../pages/PersonPage"
-import NotFoundPage from "../pages/NotFoundPage"
+import { lazy, Suspense } from "react"
+
+const CatalogPage = lazy(() => import('../pages/CatalogPage'))
+const CollectionPage = lazy(() => import('../pages/CollectionPage'))
+const FavouritesPage = lazy(() => import('../pages/FavoritesPage'))
+const FilmPage = lazy(() => import('../pages/FilmPage'))
+const PersonPage = lazy(() => import('../pages/PersonPage'))
+const NotFoundPage = lazy(() => import('../pages/NotFoundPage'))
 
 export default function AppRouter() {
   return (
-    <>
+    <Suspense fallback={<div>Загрузка страницы...</div>}>
       <Routes>
         <Route element={<AppLayout />}>
           <Route path="/" element={<HomePage />} />
@@ -22,6 +24,6 @@ export default function AppRouter() {
         </Route>
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
-    </>
+    </Suspense>
   )
 }

@@ -6,7 +6,9 @@ import { useFavourites } from "../context/FavouritesContext"
 import RelationsSection from "../components/RelationsSection"
 import SimilarsSection from "../components/SimilarsSection"
 import { useQuery } from "@tanstack/react-query"
-import FilmTabs from "../components/film-tabs/FilmTabs"
+import { lazy, Suspense } from "react"
+
+const FilmTabs = lazy(() => import('../components/film-tabs/FilmTabs'))
 
 function FilmPage() {
   const { id } = useParams()
@@ -145,7 +147,9 @@ function FilmPage() {
         </section>
       </div>
       
-      <FilmTabs filmId={film.kinopoiskId} filmType={film.type} />
+      <Suspense fallback={<div>Загрузка вкладок...</div>}>
+        <FilmTabs filmId={film.kinopoiskId} filmType={film.type} />
+      </Suspense>
       <RelationsSection />
       <SimilarsSection />
     </>
