@@ -1,0 +1,278 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 32px 0 48px;
+  color: var(--text-h);
+}
+
+.page h2 {
+  margin: 0;
+}
+
+.backLink {
+  align-self: flex-start;
+  font-size: 15px;
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.backLink:hover {
+  opacity: 0.7;
+}
+
+.state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-height: 200px;
+  padding: 32px 16px;
+  font-size: 15px;
+  color: var(--text);
+  text-align: center;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.retryButton {
+  padding: 8px 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.retryButton:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  align-items: start;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+}
+
+.poster {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--bg);
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 36px;
+  margin: 0;
+}
+
+.original {
+  font-size: 18px;
+  color: var(--text);
+  margin: 0;
+}
+
+.profession {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--text);
+}
+
+.link {
+  text-decoration: none;
+  color: #fff;
+  background: var(--accent);
+  padding: 10px 18px;
+  align-self: start;
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 15px;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.link:hover {
+  background: #8e2ee0;
+  transform: translateY(-1px);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.fact {
+  position: relative;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.fact::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+.films {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.film {
+  margin: 0;
+  display: flex;
+}
+
+.filmLink {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%; 
+  gap: 4px;
+  padding: 12px 14px;
+  text-decoration: none;
+  color: var(--text-h);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.filmLink:hover {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+}
+
+.filmName {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.filmYear {
+  font-size: 13px;
+  color: var(--text);
+  opacity: 0.8;
+}
+
+.filmRole {
+  width: 100%;
+  font-size: 13px;
+  color: var(--accent);
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    gap: 28px;
+    padding: 20px 0 48px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .poster {
+    max-width: 200px;
+  }
+
+  .info {
+    align-items: center;
+    width: 100%;
+  }
+
+  .meta {
+    align-items: center;
+  }
+
+  .link {
+    align-self: center;
+  }
+
+  .title {
+    font-size: 26px;
+    letter-spacing: -0.5px;
+  }
+
+  .section {
+    padding: 16px;
+  }
+
+  .films {
+    grid-template-columns: 1fr;
+  }
+
+  .filmLink {
+    padding: 10px 12px;
+  }
+}

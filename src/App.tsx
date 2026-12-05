@@ -4,6 +4,7 @@ import { FavouritesProvider } from './context/FavouritesContext'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClient } from './lib/query-client'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import ScrollToTop from './components/ScrollToTop'
 
 function App() {
 
@@ -11,6 +12,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <FavouritesProvider>
         <BrowserRouter basename={import.meta.env.BASE_URL}>
+          <ScrollToTop />
           <AppRouter />
         </BrowserRouter>
       </FavouritesProvider>

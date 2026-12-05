@@ -2,7 +2,8 @@ import { useQuery } from '@tanstack/react-query'
 import { getVideos } from '../../api/films'
 import AsyncState from '../AsyncState'
 import styles from './VideosTab.module.css'
-import { useState } from 'react'
+import { useShowMore } from '../../hooks/useShowMore'
+import ShowMoreActions from '../ShowMoreActions'
 
 type VideosTabProps = {
   filmId: number,
@@ -22,7 +23,6 @@ function getSourceLabel(site: string): string {
 }
 
 export default function VideosTab({ filmId, enabled }: VideosTabProps) {
-  const [visible, setVisible] = useState(5)
 
   const { data, isPending, isError, error, refetch } = useQuery({
     queryKey: ['film', filmId, 'videos'],
@@ -31,7 +31,7 @@ export default function VideosTab({ filmId, enabled }: VideosTabProps) {
   })
 
   const allVideos = data?.items ?? []
-  const visibleVideos = allVideos.slice(0, visible)
+  const { visibleItems, hasMore, showMore, showAll } = useShowMore(allVideos, 5, 5)
 
   return (
     <AsyncState
@@ -41,7 +41,7 @@ export default function VideosTab({ filmId, enabled }: VideosTabProps) {
       onRetry={refetch}
     >
       <ul className={styles.list}>
-        {visibleVideos.map((video) => {
+        {visibleItems.map((video) => {
           const youtubeId = video.site === 'YOUTUBE' ? getYoutubeId(video.url) : null
 
           if (youtubeId) {
@@ -84,16 +84,7 @@ export default function VideosTab({ filmId, enabled }: VideosTabProps) {
           )
         })}
       </ul>
-      {visible < allVideos.length && (
-        <div className={styles.actions}>
-          <button className={styles.showMore} onClick={() => setVisible(prev => prev + 5)}>
-            Показать ещё
-          </button>
-          <button className={styles.showAll} onClick={() => setVisible(allVideos.length)}>
-            Показать всё
-          </button>
-        </div>
-      )}
+      {hasMore && <ShowMoreActions onShowMore={showMore} onShowAll={showAll} />}
     </AsyncState>
   )
 }

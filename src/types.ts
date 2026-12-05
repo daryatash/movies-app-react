@@ -116,6 +116,8 @@ type VideosItems = {
   site: 'YOUTUBE' | 'YANDEX_DISK' | 'KINOPOISK_WIDGET' | 'UNKNOWN'
 }
 
+type ProfessionKey = 'WRITER' | 'OPERATOR' | 'EDITOR' | 'COMPOSER' | 'PRODUCER_USSR' | 'HIMSELF' | 'HERSELF' | 'HRONO_TITR_MALE' | 'HRONO_TITR_FEMALE' | 'VOICE_MALE' | 'VOICE_FEMALE' | 'TRANSLATOR' | 'DIRECTOR' | 'DESIGN' | 'PRODUCER' | 'ACTOR' | 'VOICE_DIRECTOR' | 'UNKNOWN'
+
 export type Staff = {
   staffId: number,
   nameRu: string | null,
@@ -123,7 +125,7 @@ export type Staff = {
   description: string | null,
   posterUrl: string | null,
   professionText: string,
-  professionKey: 'WRITER' | 'OPERATOR' | 'EDITOR' | 'COMPOSER' | 'PRODUCER_USSR' | 'HIMSELF' | 'HERSELF' | 'HRONO_TITR_MALE' | 'HRONO_TITR_FEMALE' | 'VOICE_MALE' | 'VOICE_FEMALE' | 'TRANSLATOR' | 'DIRECTOR' | 'DESIGN' | 'PRODUCER' | 'ACTOR' | 'VOICE_DIRECTOR' | 'UNKNOWN',
+  professionKey: ProfessionKey,
 }
 
 export type Images = {
@@ -165,4 +167,34 @@ type ExternalSourcesItem = {
   url: string,
   platform: string,
   logoUrl: string,
+}
+
+export type Person = {
+  personId: number,
+  webUrl: string | null,
+  nameRu: string | null,
+  nameEn: string | null,
+  sex: 'MALE' | 'FEMALE' | 'UNKNOWN',
+  posterUrl: string,
+  growth: number | null,
+  birthday: string | null,
+  death: string | null,
+  age: number | null,
+  birthplace: string | null,
+  deathplace: string | null,
+  hasAwards: number | null,
+  profession: string | null,
+  facts: string[],
+  films: PersonFilms[]
+}
+
+type PersonFilms = {
+  filmId: number,
+  nameRu: string | null,
+  nameEn: string | null,
+  rating: string | null,
+  year: string | null,
+  general: boolean,
+  description: string | null,
+  professionKey: ProfessionKey
 }

@@ -3,7 +3,9 @@ import { getStaff } from "../../api/films"
 import AsyncState from "../AsyncState"
 import styles from './StaffTab.module.css'
 import type { Staff } from "../../types"
-import { useState } from "react"
+import { Link } from 'react-router'
+import { useShowMore } from "../../hooks/useShowMore"
+import ShowMoreActions from "../ShowMoreActions"
 
 type StaffTabProps = {
   filmId: number,
@@ -27,9 +29,6 @@ function groupByProfessionKey(items: Staff[]) {
 }
 
 export default function StaffTab({ filmId, enabled }: StaffTabProps) {
-
-  const [visibleMembers, setVisibleMembers] = useState(15)
-
   const { data, isPending, isError, error, refetch } = useQuery({
     queryKey: ['films', filmId, 'staff'],
     queryFn: () => getStaff(String(filmId)),
@@ -37,8 +36,8 @@ export default function StaffTab({ filmId, enabled }: StaffTabProps) {
   })
 
   const allStaff = data ?? []
-  const visibleStaff = allStaff.slice(0, visibleMembers)
-  const groupedStaff = groupByProfessionKey(visibleStaff)
+  const { visibleItems, hasMore, showMore, showAll } = useShowMore(allStaff, 15, 15)
+  const groupedStaff = groupByProfessionKey(visibleItems)
 
   return (
     <AsyncState 
@@ -54,38 +53,31 @@ export default function StaffTab({ filmId, enabled }: StaffTabProps) {
             <ul className={styles.members}>
               {members.map(member => (
                 <li key={member.staffId} className={styles.member}>
-                  <img 
-                    src={member.posterUrl || `${import.meta.env.BASE_URL}images/no-poster.jpg`}
-                    alt={member.nameRu ?? member.nameEn ?? 'Без имени'}
-                    className={styles.avatar}
-                    width="80"
-                    height="80"
-                    loading="lazy"
-                  />
-                  <div className={styles.memberInfo}>
-                    <span className={styles.memberName}>
-                      {member.nameRu ?? member.nameEn}
-                    </span>
-                    {member.description && (
-                      <span className={styles.memberRole}>{member.description}</span>
-                    )}
-                  </div>
+                  <Link to={`/person/${member.staffId}`} className={styles.memberLink}>
+                    <img 
+                      src={member.posterUrl || `${import.meta.env.BASE_URL}images/no-poster.jpg`}
+                      alt={member.nameRu ?? member.nameEn ?? 'Без имени'}
+                      className={styles.avatar}
+                      width="80"
+                      height="80"
+                      loading="lazy"
+                    />
+                    <div className={styles.memberInfo}>
+                      <span className={styles.memberName}>
+                        {member.nameRu ?? member.nameEn}
+                      </span>
+                      {member.description && (
+                        <span className={styles.memberRole}>{member.description}</span>
+                      )}
+                    </div>
+                  </Link>
                 </li>
               ))}
             </ul>
           </section>
         ))}
       </div>
-      {visibleMembers < allStaff.length && (
-        <div className={styles.actions}>
-          <button className={styles.showMore} onClick={() => setVisibleMembers(prev => prev + 15)}>
-            Показать ещё
-          </button>
-          <button className={styles.showAll} onClick={() => setVisibleMembers(allStaff.length)}>
-            Показать всех
-          </button>
-        </div>
-      )}
+      {hasMore && <ShowMoreActions onShowMore={showMore} onShowAll={showAll} />}
     </AsyncState>
   )
 }
