@@ -39,15 +39,16 @@ export default function CollectionPage() {
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>{getCollectionTitle(type)}</h1>
-
-      <AsyncState
-        loading={isPending}
-        error={isError ? error : null}
-        empty={!collectionFilms || collectionFilms.items.length === 0}
-        onRetry={refetch}
-      >
-        <CardsList films={collectionFilms?.items ?? []} variant="grid"/>
-      </AsyncState>
+      <div aria-live="polite" aria-busy={isPending || isPlaceholderData}>
+        <AsyncState
+          loading={isPending}
+          error={isError ? error : null}
+          empty={!collectionFilms || collectionFilms.items.length === 0}
+          onRetry={refetch}
+        >
+          <CardsList films={collectionFilms?.items ?? []} variant="grid"/>
+        </AsyncState>
+      </div>
 
       <div className={styles.paginationWrapper}>
         <Pagination

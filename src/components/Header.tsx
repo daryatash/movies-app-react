@@ -21,7 +21,7 @@ export default function Header() {
           <span className={styles.logoTitle}>КиноПолка</span>
         </Link>
 
-        <nav className={styles.nav}>
+        <nav className={styles.nav} aria-label="Основная навигация">
           <NavLink
             className={({ isActive }) => `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
             to="/"
@@ -38,9 +38,10 @@ export default function Header() {
           <NavLink
             className={({ isActive }) => `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
             to="/favourites"
+            aria-label={`Избранное, ${favourites.length} фильмов`}
           >
             Избранное
-            <span className={styles.counter}>{favourites.length}</span>
+            <span className={styles.counter} aria-hidden="true">{favourites.length}</span>
           </NavLink>
         </nav>
       </div>

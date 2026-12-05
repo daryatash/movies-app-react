@@ -61,6 +61,7 @@ export default function VideosTab({ filmId, enabled }: VideosTabProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   className={styles.youtubeFallback}
+                  aria-label={`Открыть "${video.name}" на YouTube (откроется в новой вкладке)`}
                 >
                   Не работает видео? Открыть на YouTube
                 </a>
@@ -76,6 +77,7 @@ export default function VideosTab({ filmId, enabled }: VideosTabProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={styles.link}
+                aria-label={`${getSourceLabel(video.site)}: ${video.name} (откроется в новой вкладке)`}
               >
                 <span className={styles.linkName}>{video.name}</span>
                 <span className={styles.linkSource}>{getSourceLabel(video.site)}</span>

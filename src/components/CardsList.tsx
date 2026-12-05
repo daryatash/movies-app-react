@@ -4,7 +4,7 @@ import styles from './CardsList.module.css'
 
 type CardsListProps = {
   films: CardFilm[],
-  variant: "row" | "grid"
+  variant: "row" | "grid",
 }
 
 export default function CardsList({films, variant}: CardsListProps) {

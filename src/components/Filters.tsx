@@ -136,11 +136,14 @@ export default function Filters({filters, onChange}: FiltersProps) {
         />
       </div>
 
-      <div className={styles.field}>
-        <label className={styles.label}>Рейтинг</label>
+      <fieldset className={styles.fieldset}>
+        <legend className={styles.label}>Рейтинг</legend>
         <div className={styles.range}>
+          <label htmlFor="ratingFrom" className="visuallyHidden">Минимальный рейтинг</label>
           <input 
             id="ratingFrom" 
+            className={styles.rangeInput}
+            aria-label="Минимальный рейтинг" 
             type="text"
             inputMode="decimal"
             placeholder="От 0"
@@ -156,9 +159,12 @@ export default function Filters({filters, onChange}: FiltersProps) {
             }}
             onBlur={() => onChange('ratingFrom', ratingFrom ? Number(ratingFrom) : undefined)}
           />
-          <span className={styles.rangeSeparator}>—</span>
+          <span className={styles.rangeSeparator} aria-hidden="true">—</span>
+          <label htmlFor="ratingTo" className="visuallyHidden">Максимальный рейтинг</label>
           <input 
-            id="ratingTo"
+            id="ratingTo" 
+            className={styles.rangeInput}
+            aria-label="Максимальный рейтинг" 
             type="text"
             inputMode="decimal"
             placeholder="До 10"
@@ -180,18 +186,21 @@ export default function Filters({filters, onChange}: FiltersProps) {
             }}
           />
         </div>
-      </div>
+      </fieldset>
 
-      <div className={styles.field}>
-        <label className={styles.label}>Год</label>
+      <fieldset className={styles.fieldset}>
+        <legend className={styles.label}>Год</legend>
         <div className={styles.range}>
-          <input 
+          <label htmlFor="yearFrom" className="visuallyHidden">Год от</label>
+          <input
             id="yearFrom"
+            aria-label="Год от"
             type="text"
             inputMode="numeric"
             placeholder="1990"
             autoComplete="off"
             maxLength={4}
+            className={styles.rangeInput}
             value={yearFrom}
             onChange={(e) => {
               const value = e.target.value.replace(/\D/g, '')
@@ -201,14 +210,17 @@ export default function Filters({filters, onChange}: FiltersProps) {
               onChange('yearFrom', yearFrom ? Number(yearFrom) : undefined)
             }}
           />
-          <span className={styles.rangeSeparator}>—</span>
-          <input 
+          <span className={styles.rangeSeparator} aria-hidden="true">—</span>
+          <label htmlFor="yearTo" className="visuallyHidden">Год до</label>
+          <input
             id="yearTo"
+            aria-label="Год до"
             type="text"
             inputMode="numeric"
             placeholder="2026"
             autoComplete="off"
             maxLength={4}
+            className={styles.rangeInput}
             value={yearTo}
             onChange={(e) => {
               const value = e.target.value.replace(/\D/g, '')
@@ -217,13 +229,12 @@ export default function Filters({filters, onChange}: FiltersProps) {
             onBlur={() => {
               const from = yearFrom ? Number(yearFrom) : undefined
               const to = yearTo ? Number(yearTo) : undefined
-
               if (to != null && from != null && to < from) return
               onChange('yearTo', to)
             }}
           />
         </div>
-      </div>
+      </fieldset>
     </div>
   )
 }

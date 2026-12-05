@@ -66,7 +66,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange, disa
 
       {pages.map((page, index) => 
         page === ELLIPSIS ? (
-          <span key={`ellipsis-${index}`} className={styles.ellipsis}>…</span>
+          <span key={`ellipsis-${index}`} aria-hidden="true" className={styles.ellipsis}>…</span>
         ) : (
           <button
             key={page}
@@ -74,6 +74,7 @@ export default function Pagination({ currentPage, totalPages, onPageChange, disa
             onClick={() => onPageChange(page as number)}
             disabled={disabled || page === currentPage}
             aria-current={page === currentPage ? 'page' : undefined}
+            aria-label={`Страница ${page}`}
           >
             {page}
           </button>

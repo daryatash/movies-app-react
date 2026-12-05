@@ -29,7 +29,7 @@ export default function PersonPage() {
   if (isPending) {
     return (
       <div className={styles.page}>
-        <div className={styles.state}>Загрузка…</div>
+        <div className={styles.state} role="status">Загрузка…</div>
       </div>
     )
   }
@@ -37,7 +37,7 @@ export default function PersonPage() {
   if (isError) {
     return (
       <div className={styles.page}>
-        <div className={styles.state}>
+        <div className={styles.state} role="status">
           Ошибка: {error.message}{' '}
           <button className={styles.retryButton} onClick={() => refetch()}>
             Повторить
@@ -50,14 +50,18 @@ export default function PersonPage() {
   if (!person) {
     return (
       <div className={styles.page}>
-        <div className={styles.state}>Персона не найдена</div>
+        <div className={styles.state} role="status">Персона не найдена</div>
       </div>
     )
   }
 
   return (
     <div className={styles.page}>
-      <Link to={from} className={styles.backLink}>← Назад</Link>
+      <Link 
+        to={from} 
+        className={styles.backLink}
+        aria-label="Вернуться на предыдущую страницу"
+      >← Назад</Link>
       <div className={styles.hero}>
         <img
           src={person.posterUrl || `${import.meta.env.BASE_URL}images/no-poster.jpg`}
@@ -75,9 +79,9 @@ export default function PersonPage() {
             <p className={styles.profession}>{person.profession}</p>
           )}
           <ul className={styles.meta}>
-            {person.birthday && <li>Родился: {new Date(person.birthday).toLocaleDateString('ru-RU')}</li>}
+            {person.birthday && <li>Родился: <time dateTime={person.birthday}>{new Date(person.birthday).toLocaleDateString('ru-RU')}</time></li>}
             {person.birthplace && <li>{person.birthplace}</li>}
-            {person.death && <li>Умер: {new Date(person.death).toLocaleDateString('ru-RU')}</li>}
+            {person.death && <li>Умер: <time dateTime={person.death}>{new Date(person.death).toLocaleDateString('ru-RU')}</time></li>}
             {person.growth && <li>Рост: {person.growth} см</li>}
           </ul>
           {person.webUrl && (

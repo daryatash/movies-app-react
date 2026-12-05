@@ -9,6 +9,7 @@ type FavouritesContextValue = {
   remove: (id: number) => void,
   toggle: (film: CardFilm) => void,
   isFavourite: (id: number) => boolean,
+  clear: () => void,
 }
 
 type FavouritesProviderProps = {
@@ -33,6 +34,7 @@ export function FavouritesProvider({ children }: FavouritesProviderProps) {
         : [...prev, film]
     )
   const isFavourite = (id: number) => favourites.some(f => f.kinopoiskId === id) 
+  const clear = () => setFavourites([])
 
   useEffect(() => {
     try {
@@ -43,7 +45,7 @@ export function FavouritesProvider({ children }: FavouritesProviderProps) {
   }, [favourites])
 
   return (
-    <FavouritesContext.Provider value={{ favourites, add, remove, toggle, isFavourite }}>
+    <FavouritesContext.Provider value={{ favourites, add, remove, toggle, isFavourite, clear }}>
       {children}
     </FavouritesContext.Provider>
   )

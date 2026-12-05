@@ -47,35 +47,37 @@ export default function StaffTab({ filmId, enabled }: StaffTabProps) {
       onRetry={refetch}
     >
       <div className={styles.groups}>
-        {Object.entries(groupedStaff).map(([profession, members]) => (
-          <section key={profession} className={styles.group}>
-            <h3 className={styles.groupTitle}>{members[0].professionText}</h3>
-            <ul className={styles.members}>
-              {members.map(member => (
-                <li key={member.staffId} className={styles.member}>
-                  <Link to={`/person/${member.staffId}`} className={styles.memberLink}>
-                    <img 
-                      src={member.posterUrl || `${import.meta.env.BASE_URL}images/no-poster.jpg`}
-                      alt={member.nameRu ?? member.nameEn ?? 'Без имени'}
-                      className={styles.avatar}
-                      width="80"
-                      height="80"
-                      loading="lazy"
-                    />
-                    <div className={styles.memberInfo}>
-                      <span className={styles.memberName}>
-                        {member.nameRu ?? member.nameEn}
-                      </span>
-                      {member.description && (
-                        <span className={styles.memberRole}>{member.description}</span>
-                      )}
-                    </div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+        {Object.entries(groupedStaff).map(([profession, members]) => {
+          const headingId = `staff-group-${profession}`
+          return (
+            <section key={profession} className={styles.group} aria-labelledby={headingId}>
+              <h3 id={headingId} className={styles.groupTitle}>{members[0].professionText}</h3>
+              <ul className={styles.members}>
+                {members.map(member => (
+                  <li key={member.staffId} className={styles.member}>
+                    <Link to={`/person/${member.staffId}`} className={styles.memberLink}>
+                      <img 
+                        src={member.posterUrl || `${import.meta.env.BASE_URL}images/no-poster.jpg`}
+                        alt={member.nameRu ?? member.nameEn ?? 'Без имени'}
+                        className={styles.avatar}
+                        width="80"
+                        height="80"
+                        loading="lazy"
+                      />
+                      <div className={styles.memberInfo}>
+                        <span className={styles.memberName}>
+                          {member.nameRu ?? member.nameEn}
+                        </span>
+                        {member.description && (
+                          <span className={styles.memberRole}>{member.description}</span>
+                        )}
+                      </div>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+        )})}
       </div>
       {hasMore && <ShowMoreActions onShowMore={showMore} onShowAll={showAll} />}
     </AsyncState>

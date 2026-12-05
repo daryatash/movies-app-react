@@ -7,3 +7,19 @@
 .app-layout__main {
   flex: 1;
 }
+
+.skipLink {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 12px 20px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 0 0 8px 0;
+}
+
+.skipLink:focus {
+  left: 0;
+}

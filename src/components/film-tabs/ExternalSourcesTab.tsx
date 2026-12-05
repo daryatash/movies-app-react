@@ -32,16 +32,17 @@ export default function ExternalSourcesTab({ filmId, enabled }: ExternalSourcesT
               target="_blank"
               rel="noopener noreferrer"
               className={styles.link}
+              aria-label={`Смотреть на ${source.platform} (откроется в новой вкладке)`}
             >
               {source.logoUrl ? (
                 <img
                   src={source.logoUrl}
-                  alt={source.platform}
+                  alt=""
                   className={styles.logo}
                   loading="lazy"
                 />
               ) : (
-                <span className={styles.logoFallback}>
+                <span className={styles.logoFallback} aria-hidden="true">
                   {source.platform.charAt(0)}
                 </span>
               )}

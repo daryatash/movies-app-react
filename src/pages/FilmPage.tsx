@@ -31,7 +31,7 @@ function FilmPage() {
   if (isPending) {
     return (
       <div className={styles.page}>
-        <div className={styles.state}>Загрузка…</div>
+        <div className={styles.state} role="status">Загрузка…</div>
       </div>
     )
   }
@@ -39,7 +39,7 @@ function FilmPage() {
   if (isError) {
     return (
       <div className={styles.page}>
-        <div className={styles.state}>
+        <div className={styles.state} role="status">
           Ошибка: {error.message}{' '}
           <button className={styles.favouriteButton} onClick={() => refetch()}>
             Повторить
@@ -52,7 +52,7 @@ function FilmPage() {
   if (!film) {
     return (
       <div className={styles.page}>
-        <div className={styles.state}>Фильм не найден</div>
+        <div className={styles.state} role="status">Фильм не найден</div>
       </div>
     )
   }
@@ -62,7 +62,11 @@ function FilmPage() {
   return (
     <>
       <div className={styles.page}>
-        <Link to={from} className={styles.backLink}>← Назад</Link>
+        <Link 
+          to={from} 
+          className={styles.backLink}
+          aria-label="Вернуться на предыдущую страницу"
+        >← Назад</Link>
 
         <div className={styles.hero}>
           <img
@@ -117,6 +121,8 @@ function FilmPage() {
                     year: film.year,
                   })
                 }}
+                aria-label={favourite ? `Удалить "${film.nameRu ?? film.nameOriginal}" из избранного` : `Добавить "${film.nameRu ?? film.nameOriginal}" в избранное`}
+                aria-pressed={favourite}
               >
                 {favourite ? 'Удалить из избранного' : 'Добавить в избранное'}
               </button>
@@ -124,15 +130,15 @@ function FilmPage() {
           </div>
         </div>
 
-        <section className={styles.description}>
-          <h2>Описание</h2>
+        <section className={styles.description} aria-labelledby="description-heading">
+          <h2 id="description-heading">Описание</h2>
           {film.shortDescription && <p>{film.shortDescription}</p>}
           {film.description && <p>{film.description}</p>}
           {film.editorAnnotation && <p className={styles.annotation}>{film.editorAnnotation}</p>}
         </section>
 
-        <section className={styles.details}>
-          <h2>Детали</h2>
+        <section className={styles.details} aria-labelledby="details-heading">
+          <h2 id="details-heading">Детали</h2>
           {film.type && <span>Тип: {formatType(film.type)}</span>}
           {film.ratingAgeLimits && <span>Возрастное ограничение: {formatAgeLimit(film.ratingAgeLimits)}+</span>}
           {film.ratingMpaa && <span>Рейтинг MPAA: {film.ratingMpaa.toUpperCase()}</span>}

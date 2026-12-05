@@ -31,7 +31,7 @@ export default function SeasonsTab({ filmId, enabled }: SeasonsTabProps) {
       empty={seasons.length === 0}
       onRetry={refetch}
     >
-      <Accordion.Root type="single" collapsible defaultValue="season-1" className={styles.accordion}>
+      <Accordion.Root type="single" collapsible defaultValue="season-1" className={styles.accordion} aria-label="Сезоны сериала">
         {seasons.map(season => (
           <Accordion.Item key={season.number} value={`season-${season.number}`} className={styles.item}>
             <Accordion.Header className={styles.header}>

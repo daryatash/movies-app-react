@@ -76,14 +76,16 @@ function CatalogPage() {
           </button>
         )}
       </div>
-      <AsyncState 
-        loading={isPending} 
-        error={isError ? error : null} 
-        empty={!films || films.items.length === 0}
-        onRetry={refetch}
-      >
-        <CardsList films={films?.items ?? []} variant="grid"/>
-      </AsyncState>
+      <div aria-busy={isPending || isPlaceholderData} aria-live="polite">
+        <AsyncState 
+          loading={isPending} 
+          error={isError ? error : null} 
+          empty={!films || films.items.length === 0}
+          onRetry={refetch}
+        >
+          <CardsList films={films?.items ?? []} variant="grid"/>
+        </AsyncState>
+      </div>
       <Pagination 
         currentPage={filters.page ?? 1} 
         totalPages={films?.totalPages ?? 0}

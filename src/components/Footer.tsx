@@ -53,6 +53,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               className={styles.creditsLink}
+              aria-label="Kinopoisk API Unofficial (откроется в новой вкладке)"
             >
               Kinopoisk API Unofficial
             </a>

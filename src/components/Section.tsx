@@ -1,6 +1,6 @@
 import { Link } from "react-router"
 import styles from './Section.module.css'
-import type { ReactNode } from "react"
+import { useId, type ReactNode } from "react"
 
 type SectionProps = {
   title: string,
@@ -10,12 +10,13 @@ type SectionProps = {
 }
 
 export default function Section({ title, linkTo, linkText, children }: SectionProps) {
+  const headingId = useId()
   return (
-    <section className={styles.section}>
+    <section className={styles.section} aria-labelledby={headingId}>
       <div className={styles.header}>
-        <h2 className={styles.title}>{title}</h2>
+        <h2 id={headingId} className={styles.title}>{title}</h2>
         {linkTo && (
-          <Link to={linkTo} className={styles.link}>
+          <Link to={linkTo} className={styles.link} aria-label={`${linkText ?? "Смотреть все"} — ${title}`}>
             {linkText ?? "Смотреть все"}
           </Link>
         )}

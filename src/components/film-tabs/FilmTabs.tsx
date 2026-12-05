@@ -19,7 +19,7 @@ export default function FilmTabs({ filmId, filmType }: FilmTabsProps) {
 
   return (
     <Tabs.Root value={activeTab} onValueChange={setActiveTab} className={styles.tabs}>
-      <Tabs.List className={styles.list}>
+      <Tabs.List className={styles.list} aria-label="Разделы с информацией о фильме">
         <Tabs.Trigger value="videos" className={styles.trigger}>Трейлеры</Tabs.Trigger>
         <Tabs.Trigger value="staff" className={styles.trigger}>Съёмочная группа</Tabs.Trigger>
         {isSeries && (

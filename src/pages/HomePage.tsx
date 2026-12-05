@@ -13,7 +13,6 @@ function HomePage() {
         <CollectionSection collectionType="CLOSES_RELEASES" />
         <CollectionSection collectionType="LOVE_THEME" />
         <CollectionSection collectionType="FAMILY" />
-        {/* <CollectionSection collectionType="TOP_100_GREATEST_MOVIES" /> */}
       </div>
     </div>
   )

@@ -13,7 +13,7 @@ type AsyncStateProps = {
 export default function AsyncState({ error, loading, empty, onRetry, children }: AsyncStateProps) {
   if (loading) {
     return (
-      <div className={styles.asyncState}>
+      <div className={styles.asyncState} role="status">
         <span>Загрузка...</span>
       </div>
     )
@@ -25,7 +25,7 @@ export default function AsyncState({ error, loading, empty, onRetry, children }:
 
   if (empty) {
     return (
-      <div className={styles.asyncState}>
+      <div className={styles.asyncState} role="status">
         <span>Ничего не найдено</span>
       </div>
     )

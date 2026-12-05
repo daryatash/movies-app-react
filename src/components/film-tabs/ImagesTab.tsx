@@ -71,15 +71,27 @@ export default function ImagesTab({ filmId, enabled }: ImagesTabProps) {
         <ul className={styles.grid}>
           {allImages.map(image => (
             <li key={image.imageUrl} className={styles.item}>
-              <a href={image.imageUrl} target="_blank" rel="noopener noreferrer">
+              <a 
+                href={image.imageUrl} 
+                target="_blank" 
+                rel="noopener noreferrer"
+                aria-label={`Открыть изображение в полном размере (откроется в новой вкладке)`}
+              >
                 <img src={image.previewUrl} alt="" className={styles.image} loading="lazy" />
               </a>
             </li>
           ))}
         </ul>
-        {hasNextPage && <button className={styles.showMore} onClick={() => fetchNextPage()} disabled={isFetchingNextPage}>
-          {isFetchingNextPage ? 'Загрузка...' : 'Показать ещё'}
-        </button>}
+        {hasNextPage && 
+          <button 
+            className={styles.showMore} 
+            onClick={() => fetchNextPage()} 
+            disabled={isFetchingNextPage}
+            aria-label="Показать ещё изображения"
+          >
+            {isFetchingNextPage ? 'Загрузка...' : 'Показать ещё'}
+          </button>
+        }
       </AsyncState>
     </>
   )

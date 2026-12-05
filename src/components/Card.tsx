@@ -16,13 +16,14 @@ export default function Card({film}: CardProps) {
         to={`/film/${film.kinopoiskId}`}
         className={styles.link}
         state={{ from: location.pathname + location.search }}
+        aria-label={`${film.nameRu ?? film.nameOriginal}${film.year ? `, ${film.year}` : ''}`}
       >
         <img
           src={getPosterUrl(film.posterUrl)}
           className={styles.image}
           width="222"
           height="333"
-          alt={`Постер фильма "${film.nameRu ?? film.nameOriginal}"`}
+          alt=""
           loading="lazy"
         />
         <div className={styles.meta}>
