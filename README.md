@@ -1,75 +1,77 @@
-# React + TypeScript + Vite
+# 🎬 КиноПолка
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+SPA-приложение для поиска фильмов, просмотра коллекций и сохранения избранного. Данные предоставлены [Kinopoisk API Unofficial](https://kinopoiskapiunofficial.tech).
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
+**🔗 Демо:** [Открыть демо](https://daryatash.github.io/movies-app-react/)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 📋 О проекте
 
-## Expanding the ESLint configuration
+КиноПолка — это учебный проект, веб-приложение для поиска фильмов и сериалов. Представляет собой каталог фильмов с фильтрами, пагинацией, страницами фильмов и персон, вкладками с трейлерами, съёмочной группой, изображениями и сезонами сериалов. Позволяет добавлять фильмы в избранное. 
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+Проект создан, чтобы отработать реальные задачи фронтенд-разработки: работу с API, кэширование, состояние в URL, доступность и оптимизацию загрузки.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## ✨ Функциональность
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- **Главная страница** — секции с фильмами и коллекциями (популярное, сериалы, тематические подборки)
+- **Каталог** — поиск по названию, фильтры по жанру, стране, году, рейтингу, типу и сортировке. Состояние фильтров хранится в URL
+- **Страницы коллекций** — отдельные подборки фильмов с пагинацией
+- **Страница фильма** — постер, рейтинги, описание, детали, кнопка «В избранное»
+- **Вкладки на странице фильма** — трейлеры, съёмочная группа, изображения (кадры, постеры, обои и т.д.), сезоны сериалов, где посмотреть
+- **Страница персоны** — биография, факты, фильмография с переходом на фильмы
+- **Избранное** — сохранение фильмов в `localStorage` с возможностью очистки
+- **Адаптивная вёрстка** — от мобильных до широких экранов
+- **Доступность** — семантическая разметка, ARIA-атрибуты, клавиатурная навигация
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🛠 Стек
 
-```
+- **React 18** - UI-библиотека
+- **TypeScript** - типизация
+- **Vite** - сборка и dev-сервер
+- **React Router** - маршрутизация
+- **TanStack Query** - загрузка, кэширование, infinite scroll
+- **Radix UI** - доступные Tabs и Accordion
+- **CSS Modules** - стили компонентов
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+## 📁 Структура проекта
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+src/
+├── api/              # Функции запросов к API
+├── components/       # Переиспользуемые компоненты
+│   ├── film-tabs/    # Вкладки на странице фильма
+│   └── ...
+├── constants/        # Константы
+├── context/          # FavouritesContext
+├── hooks/            # useDebounce, useShowMore
+├── lib/              # QueryClient
+├── pages/            # Страницы (Home, Catalog, Film, Person, ...)
+├── router/           # Маршруты
+└── main.tsx          # Точка входа
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🔌 API
 
-```
+Проект использует Kinopoisk API Unofficial через прокси на Netlify. Прокси скрывает API-ключ и обходит CORS.
+
+Основные эндпоинты:
+
+- /api/v2.2/films — список фильмов с фильтрами и пагинацией
+- /api/v2.2/films/collections — коллекции
+- /api/v2.2/films/{id} — информация о фильме
+- /api/v2.2/films/{id}/videos — трейлеры
+- /api/v1/staff — съёмочная группа
+- /api/v1/staff/{id} — информация о персоне
+- /api/v2.2/films/{id}/seasons — сезоны сериала
+- /api/v2.2/films/{id}/images — изображения
+- /api/v2.2/films/{id}/external_sources — где посмотреть
+
+## 🎯 Что отработано в проекте
+
+- Работа с REST API и асинхронными запросами
+- Кэширование и дедупликация через TanStack Query
+- Синхронизация состояния фильтров с URL (useSearchParams)
+- Пагинация и infinite scroll (useInfiniteQuery)
+- Доступность: ARIA-атрибуты, семантическая разметка, клавиатурная навигация
+- Оптимизация загрузки: React.lazy и Suspense
+- Модульные стили с CSS-переменными
+- Деплой через GitHub Actions
